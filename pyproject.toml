@@ -1,0 +1,20 @@
+[project]
+name = "mpala-muzzle-identification"
+version = "0.1.0"
+description = "DSA4050 MPALA muzzle identification: local notebooks executed on Colab GPU runtimes"
+authors = [{ name = "Misati Nyambane", email = "misatiquanta@gmail.com" }]
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "google-colab-cli (>=0.8.0)",
+    "jupyterlab (>=4.4)",
+    "notebook (>=7.4)",
+    "ipykernel (>=6.29)",
+]
+
+[tool.poetry]
+package-mode = false
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
