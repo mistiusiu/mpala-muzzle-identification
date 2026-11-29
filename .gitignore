@@ -225,3 +225,9 @@ __marimo__/
 # Colab run logs and scratch notebooks
 logs/
 runs/
+
+# Environment secrets
+secrets/
+
+# Trained model bundle (kept on Drive at MyDrive/MPALA_CLAHE/deploy)
+models/
