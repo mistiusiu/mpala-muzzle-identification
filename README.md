@@ -2,7 +2,20 @@
 
 Notebooks are kept and edited locally and run on a Google Colab T4 GPU through the
 official [Colab CLI](https://github.com/googlecolab/google-colab-cli) (`google-colab-cli`).
-Each week has its own self-contained notebook.
+Each week has its own self-contained notebook, all kept in `notebooks/`:
+
+| Notebook | Content |
+|---|---|
+| `(DSA4050_FS26)_MPALA_EDA_and_Data_Partitioning` | Week 1: EDA and the animal-level train/test split |
+| `(DSA4050_FS26)_Roboflow_Setup_and_Validation` | Week 1: Roboflow annotation project setup |
+| `(DSA4050_FS26)_Preprocessing,_YOLO_ROI_Detection_&_Model_Development` | Week 2: CLAHE preprocessing, ROI crops, ResNet50 / VGG16_BN baselines |
+| `(DSA4050_FS26)_YOLOv8_Muzzle_Detector_Training` | YOLOv8s muzzle detector, 15% holdout split on `animal_id`, IoU evaluation |
+| `(DSA4050_FS26)_Class_Imbalance_&_Deep_Embedding_Learning` | Week 3: class imbalance, Triplet / SimCLR / SimCLR → Triplet embedders |
+| `(DSA4050_FS26)_Robustness_Testing,_Latency_&_Final_Evaluation` | Week 4: robustness, latency, open-set enrollment, deploy bundle |
+
+The Week 4 notebook writes the deployable bundle (detector, embedder, `muzzle_id.py`,
+`muzzle_pipeline.json`) to `MyDrive/MPALA_CLAHE/deploy`; a local copy is kept in the
+gitignored `models/deploy/`.
 
 ## Setup
 
@@ -48,11 +61,11 @@ Colab Secrets (`google.colab.userdata`) need the Colab web UI, so cells that rea
 
 ```bash
 mkdir -p logs
-poetry run colab exec -s mpala --timeout 0 -f "<notebook>.ipynb" > logs/run.log 2>&1 &
+poetry run colab exec -s mpala --timeout 0 -f "notebooks/<notebook>.ipynb" > logs/run.log 2>&1 &
 tail -f logs/run.log
 ```
 
-Outputs are written to `<notebook>_output.ipynb` when the run finishes.
+Outputs are written to `notebooks/<notebook>_output.ipynb` when the run finishes.
 
 ## Other useful commands
 
