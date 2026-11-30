@@ -236,3 +236,5 @@ models/
 demo/backend/.data/
 demo/backend/staticfiles/
 node_modules/
+# ...but not the frontend's own source folder (the Python template above ignores lib/)
+!demo/frontend/src/lib/
