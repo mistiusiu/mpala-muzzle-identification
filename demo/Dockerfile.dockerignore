@@ -1,0 +1,17 @@
+# The build context is the whole repository; send only what demo/Dockerfile copies.
+*
+!demo/backend/
+!demo/frontend/
+!models/deploy/muzzle_pipeline.json
+!models/deploy/muzzle_detector_yolov8s.onnx
+!models/deploy/muzzle_embedder_resnet50_128d.onnx
+!models/deploy/gallery_demo.npz
+
+demo/backend/.venv
+demo/backend/.data
+demo/backend/staticfiles
+demo/backend/poetry.toml
+demo/frontend/node_modules
+demo/frontend/dist
+**/__pycache__
+**/.pytest_cache

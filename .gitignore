@@ -231,3 +231,10 @@ secrets/
 
 # Trained model bundle (kept on Drive at MyDrive/MPALA_CLAHE/deploy)
 models/
+
+# Live demo (demo/): local data, collected static files, node modules
+demo/backend/.data/
+demo/backend/staticfiles/
+node_modules/
+# ...but not the frontend's own source folder (the Python template above ignores lib/)
+!demo/frontend/src/lib/
