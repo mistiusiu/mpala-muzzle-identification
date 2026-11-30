@@ -1,8 +1,9 @@
 # Mount the field photographs (one sub-folder per animal_id) read-only as the sample library.
 # The photographs never enter the image; thumbnails are re-encoded without EXIF (GPS).
+# `z` lets the container read the folder on SELinux hosts (Fedora); elsewhere it is ignored.
 services:
   web:
     environment:
       MPALA_SAMPLES_DIR: /samples
     volumes:
-      - ${MPALA_SAMPLES_HOST_DIR:?set MPALA_SAMPLES_HOST_DIR in .env}:/samples:ro
+      - ${MPALA_SAMPLES_HOST_DIR:?set MPALA_SAMPLES_HOST_DIR in .env}:/samples:ro,z

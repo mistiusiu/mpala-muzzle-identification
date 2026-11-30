@@ -99,7 +99,7 @@ export default function App() {
           </div>
           <div className="leading-tight">
             <div className="text-base font-semibold">MPALA Muzzle ID</div>
-            <div className="text-xs text-ink-muted">Muzzle Pattern Analysis &amp; Livestock Authentication · live demo</div>
+            <div className="text-xs text-ink-muted">Muzzle Pattern Analysis &amp; Livestock Authentication</div>
           </div>
           <div className="ml-auto flex flex-wrap items-center gap-2 text-xs">
             {status?.ready ? (
@@ -235,10 +235,6 @@ export default function App() {
         <HerdPanel refresh={herdVersion} onChange={herdChanged} />
       </main>
 
-      <footer className="mx-auto max-w-[1400px] px-6 pb-8 text-xs text-muted">
-        DSA4050 Deep Learning for Computer Vision · Misati Nyambane &amp; Mitchel Makena · YOLOv8s detector + ResNet50 (SimCLR → Triplet)
-        embedder, served with ONNX Runtime
-      </footer>
     </div>
   );
 }
