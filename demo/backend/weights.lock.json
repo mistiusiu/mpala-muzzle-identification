@@ -1,0 +1,25 @@
+{
+  "about": "The files the demo needs from the Week 4 deploy bundle (Google Drive: MyDrive/MPALA_CLAHE/deploy, local copy: models/deploy). A file is used only if its size and SHA-256 match. Fill drive_id to download a file by its own Drive ID instead of listing the shared folder.",
+  "files": {
+    "muzzle_pipeline.json": {
+      "size": 1579,
+      "sha256": "bf7acfbf2253adcab7475e16cc157679276a3c98c70101add4e87b6fa051fc72",
+      "drive_id": null
+    },
+    "muzzle_detector_yolov8s.onnx": {
+      "size": 44740298,
+      "sha256": "5c7187263c8b4873b02ada3f02d7f7786d136538cb7c8bdc529667e1a2d8fd03",
+      "drive_id": null
+    },
+    "muzzle_embedder_resnet50_128d.onnx": {
+      "size": 95003441,
+      "sha256": "f67d74cf1ff929b03ae914cf3f13d8e787460afd3afbaf8e2ad03c9cd5d91c0e",
+      "drive_id": null
+    },
+    "gallery_demo.npz": {
+      "size": 80460,
+      "sha256": "e4e5afab16d69dbd92b1063507f5c7153e6af9e86dcf90e11ea435fa0884cfbe",
+      "drive_id": null
+    }
+  }
+}

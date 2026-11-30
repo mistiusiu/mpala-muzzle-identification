@@ -1,0 +1,28 @@
+# MPALA live demo: one container (frontend + Django/Unfold + ONNX models), SQLite and uploads
+# in the mpala-data volume.
+#
+#   cp .env.example .env
+#   docker compose up --build -d          # http://localhost:8000, admin at /admin/
+#
+# With the field photographs as a sample library:
+#   docker compose -f compose.yaml -f compose.samples.yaml up --build -d
+
+name: mpala-demo
+
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: demo/Dockerfile
+      # bundled: weights from models/deploy baked in. runtime: fetched from Drive at start-up.
+      target: ${MPALA_IMAGE_TARGET:-bundled}
+    image: ${MPALA_IMAGE:-mpala-demo:local}
+    env_file: .env
+    ports:
+      - "${MPALA_PORT:-8000}:8000"
+    volumes:
+      - mpala-data:/data
+    restart: unless-stopped
+
+volumes:
+  mpala-data:

@@ -1,0 +1,116 @@
+name: Live demo image
+
+# Tests the demo, then builds the single image (frontend + backend) twice:
+#   ghcr.io/<owner>/mpala-demo:latest   weights baked in, fetched here from Google Drive
+#   ghcr.io/<owner>/mpala-demo:runtime  no weights; the container fetches them at start-up
+#
+# The weights come from the Drive folder MyDrive/MPALA_CLAHE/deploy (shared as "anyone with the
+# link can view"); the repository variable MPALA_DRIVE_FOLDER_ID overrides the ID below.
+# Every branch is tested and built; only main pushes the images.
+
+on:
+  push:
+    paths: ["demo/**", ".github/workflows/demo-image.yml"]
+  pull_request:
+    paths: ["demo/**", ".github/workflows/demo-image.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: demo-image-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/mpala-demo
+  PUBLISH: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: demo/backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Install poetry and the locked dependencies
+        run: |
+          pipx install poetry==2.4.1
+          poetry config virtualenvs.in-project true
+          poetry install --no-root --with test
+      - name: pytest
+        env:
+          DJANGO_DEBUG: "true"
+        run: poetry run pytest -q
+      - name: Migrations match the models
+        env:
+          DJANGO_DEBUG: "true"
+        run: poetry run python manage.py makemigrations --check --dry-run
+
+  image:
+    needs: test
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+
+      # The weights are not in git. Fetch them once per lock-file version, then reuse the cache.
+      - name: Restore the weights cache
+        id: weights-cache
+        uses: actions/cache@v6
+        with:
+          path: models/deploy
+          key: mpala-weights-${{ hashFiles('demo/backend/weights.lock.json') }}
+
+      - uses: actions/setup-python@v7
+        if: steps.weights-cache.outputs.cache-hit != 'true'
+        with:
+          python-version: "3.14"
+
+      - name: Fetch the weights from Google Drive
+        if: steps.weights-cache.outputs.cache-hit != 'true'
+        env:
+          MPALA_DRIVE_FOLDER_ID: ${{ vars.MPALA_DRIVE_FOLDER_ID || '1nft1O3tS0uOdknnUJSR9edYhroi8iFI_' }}
+        run: |
+          pip install "gdown>=6.5,<7"
+          python demo/backend/muzzles/weights.py fetch --dest models/deploy
+
+      - name: Verify the weights against the lock
+        run: python3 demo/backend/muzzles/weights.py verify models/deploy
+
+      - uses: docker/setup-buildx-action@v4
+
+      - uses: docker/login-action@v4
+        if: env.PUBLISH == 'true'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build (and push) the bundled image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: demo/Dockerfile
+          target: bundled
+          push: ${{ env.PUBLISH == 'true' }}
+          tags: |
+            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build (and push) the runtime image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: demo/Dockerfile
+          target: runtime
+          push: ${{ env.PUBLISH == 'true' }}
+          tags: |
+            ${{ env.IMAGE }}:runtime
+            ${{ env.IMAGE }}:runtime-${{ github.sha }}
+          cache-from: type=gha

@@ -17,6 +17,9 @@ The Week 4 notebook writes the deployable bundle (detector, embedder, `muzzle_id
 `muzzle_pipeline.json`) to `MyDrive/MPALA_CLAHE/deploy`; a local copy is kept in the
 gitignored `models/deploy/`.
 
+The live demo (detect, identify, enroll, reject an unknown cow) is a Django + React app in
+[`demo/`](demo/README.md), shipped as a single Docker image.
+
 ## Setup
 
 ```bash
