@@ -1,0 +1,8 @@
+# Mount the field photographs (one sub-folder per animal_id) read-only as the sample library.
+# The photographs never enter the image; thumbnails are re-encoded without EXIF (GPS).
+services:
+  web:
+    environment:
+      MPALA_SAMPLES_DIR: /samples
+    volumes:
+      - ${MPALA_SAMPLES_HOST_DIR:?set MPALA_SAMPLES_HOST_DIR in .env}:/samples:ro

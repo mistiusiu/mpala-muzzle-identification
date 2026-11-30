@@ -231,3 +231,8 @@ secrets/
 
 # Trained model bundle (kept on Drive at MyDrive/MPALA_CLAHE/deploy)
 models/
+
+# Live demo (demo/): local data, collected static files, node modules
+demo/backend/.data/
+demo/backend/staticfiles/
+node_modules/

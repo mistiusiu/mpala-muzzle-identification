@@ -1,0 +1,64 @@
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+
+/* Sazara Afya design tokens (Sazara-Afya/DESIGN.md): teal on near-black, slate text, 4/8 px radii. */
+@theme {
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+
+  --color-primary: #0d9488;
+  --color-primary-deep: #0f766e;
+  --color-primary-tint: #ccfbf1;
+  --color-ink: #0a0a0a;
+  --color-canvas: #f8fafc;
+  --color-text: #1e293b;
+  --color-muted: #64748b;
+  --color-ink-muted: #93a4b8;
+  --color-line: #e2e8f0;
+  --color-success: #059669;
+  --color-success-tint: #d1fae5;
+  --color-danger: #dc2626;
+  --color-danger-tint: #fee2e2;
+  --color-warning: #d97706;
+  --color-warning-tint: #fef3c7;
+  --color-info: #2563eb;
+  --color-info-tint: #dbeafe;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-canvas font-sans text-[14px] leading-normal text-text;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Tailwind 4: classes that other classes @apply must be declared with @utility. */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-primary text-white hover:bg-primary-deep;
+}
+@utility btn-secondary {
+  @apply btn border border-line bg-white text-text hover:border-muted;
+}
+@utility btn-ghost {
+  @apply btn px-2 text-muted hover:bg-line/60 hover:text-text;
+}
+@utility card {
+  @apply rounded-md border border-line bg-white;
+}
+@utility label {
+  @apply text-[11px] font-semibold uppercase tracking-[0.05em] text-muted;
+}
+@utility field {
+  @apply w-full rounded-sm border border-line bg-white px-3 py-2 text-sm text-text placeholder:text-ink-muted focus:border-primary focus:outline-none;
+}
